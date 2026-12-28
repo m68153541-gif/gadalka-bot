@@ -30,7 +30,7 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(mess
 
 TELEGRAM_BOT_TOKEN = (os.getenv("TELEGRAM_BOT_TOKEN") or "").strip()
 GEMINI_API_KEY = (os.getenv("GEMINI_API_KEY") or "").strip()
-MINIAPP_URL = (os.getenv("MINIAPP_URL") or "https://m68153541-gif.github.io/gadalka-bot/?v=3").strip()
+MINIAPP_URL = (os.getenv("MINIAPP_URL") or "https://m68153541-gif.github.io/gadalka-bot/?v=4").strip()
 DEFAULT_MODELS = "gemini-3.1-flash-lite,gemini-3.5-flash-lite,gemini-3.1-flash-lite-preview"
 MODELS = [m.strip() for m in (os.getenv("MODELS") or DEFAULT_MODELS).split(",") if m.strip()]
 

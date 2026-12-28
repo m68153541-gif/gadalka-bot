@@ -15,7 +15,7 @@ jobs:
           curl -sS "https://api.telegram.org/bot${{ secrets.TELEGRAM_BOT_TOKEN }}/getChatMenuButton"; echo
       - name: Force set menu button to v=3
         run: |
-          curl -sS -X POST "https://api.telegram.org/bot${{ secrets.TELEGRAM_BOT_TOKEN }}/setChatMenuButton" -H "Content-Type: application/json" -d '{"menu_button":{"type":"web_app","text":"Магия","web_app":{"url":"https://m68153541-gif.github.io/gadalka-bot/?v=3"}}}'; echo
+          curl -sS -X POST "https://api.telegram.org/bot${{ secrets.TELEGRAM_BOT_TOKEN }}/setChatMenuButton" -H "Content-Type: application/json" -d '{"menu_button":{"type":"web_app","text":"Магия","web_app":{"url":"https://m68153541-gif.github.io/gadalka-bot/?v=4"}}}'; echo
       - name: Menu button after set
         run: |
           curl -sS "https://api.telegram.org/bot${{ secrets.TELEGRAM_BOT_TOKEN }}/getChatMenuButton"; echo
