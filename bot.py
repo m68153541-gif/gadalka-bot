@@ -7,6 +7,7 @@
 """
 
 import asyncio
+import json
 import logging
 import os
 import random
@@ -30,7 +31,7 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(mess
 TELEGRAM_BOT_TOKEN = (os.getenv("TELEGRAM_BOT_TOKEN") or "").strip()
 GEMINI_API_KEY = (os.getenv("GEMINI_API_KEY") or "").strip()
 MINIAPP_URL = (os.getenv("MINIAPP_URL") or "https://m68153541-gif.github.io/gadalka-bot/").strip()
-DEFAULT_MODELS = "gemini-3.5-flash,gemini-3.1-flash,gemini-2.5-flash"
+DEFAULT_MODELS = "gemini-3.1-flash-lite,gemini-3.5-flash-lite,gemini-3.1-flash-lite-preview"
 MODELS = [m.strip() for m in (os.getenv("MODELS") or DEFAULT_MODELS).split(",") if m.strip()]
 
 if not TELEGRAM_BOT_TOKEN:
@@ -141,9 +142,51 @@ def fort_moon(d):
         return "", 0.0
 
 
+def _json_plain(t: str) -> str:
+    s = (t or "").strip()
+    if not s.startswith("{") and not s.startswith("["):
+        return ""
+    try:
+        obj = json.loads(s)
+    except Exception:
+        return ""
+    keys = ("text", "answer", "response", "result", "content", "message", "horoscope", "forecast", "совет", "ответ", "текст")
+    out = []
+
+    def walk(x):
+        if isinstance(x, str):
+            v = x.strip()
+            if v:
+                out.append(v)
+        elif isinstance(x, dict):
+            picked = False
+            for k in keys:
+                v = x.get(k)
+                if isinstance(v, str) and v.strip():
+                    out.append(v.strip())
+                    picked = True
+                    break
+            if not picked:
+                for v in x.values():
+                    walk(v)
+        elif isinstance(x, list):
+            for v in x:
+                walk(v)
+
+    walk(obj)
+    return "\n".join(out)
+
+
 def fort_clean(raw: str) -> str:
     t = (raw or "").strip()
-    t = t.replace("```", "").replace("**", "").replace("__", "").replace("*", "")
+    t = re.sub(r"^```[A-Za-z0-9_-]*[ \t]*\r?\n?", "", t)
+    t = re.sub(r"\r?\n?```[ \t]*$", "", t).strip()
+    t = t.replace("```", "")
+    plain = _json_plain(t)
+    if plain:
+        t = plain
+    t = t.replace("\\n", "\n") if (t.count("\\n") >= 2 and "\n" not in t) else t
+    t = t.replace("**", "").replace("__", "").replace("*", "")
     t = re.sub(r"(?m)^[ \t]*#+[ \t]*", "", t)
     return t.strip()
 
@@ -235,13 +278,29 @@ def ask_model(instruction: str, question: str) -> str:
                 config=types.GenerateContentConfig(
                     system_instruction=instruction,
                     temperature=0.5,
-                    max_output_tokens=700,
+                    max_output_tokens=1000,
                 ),
             )
-            text = (response.text or "").strip()
-            if re.search(r"[A-Za-zА-Яа-яЁё0-9]", text):
+            finish = ""
+            try:
+                cands = response.candidates or []
+                if cands:
+                    finish = str(cands[0].finish_reason or "").upper()
+            except Exception:
+                finish = ""
+            try:
+                text = (response.text or "").strip()
+            except Exception:
+                text = ""
+            text = fort_clean(text)
+            if finish and "MAX_TOKENS" in finish and len(text) < 200:
+                last_error = RuntimeError("ответ обрезан: " + finish)
+                logging.warning("модель %s: ответ обрезан (%s, %d симв.), пробую следующую", model, finish, len(text))
+                continue
+            if len(text) >= 20 and re.search(r"[A-Za-zА-Яа-яЁё0-9]", text):
                 return text
-            last_error = RuntimeError("пустой ответ")
+            last_error = RuntimeError("пустой или слишком короткий ответ")
+            logging.warning("модель %s: пустой/короткий ответ (%d симв.), пробую следующую", model, len(text))
         except Exception as exc:
             last_error = exc
             logging.error("модель %s: %s: %s", model, type(exc).__name__, str(exc)[:200])
