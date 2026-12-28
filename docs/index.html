@@ -12,7 +12,7 @@
     display:flex;flex-direction:column;align-items:center;justify-content:space-between;
     padding:18px 16px calc(14px + env(safe-area-inset-bottom));
     background:
-      radial-gradient(760px 520px at 50% 36%, rgba(150,168,196,.16) 0%, rgba(60,70,90,0) 70%),
+      radial-gradient(760px 520px at 50% 36%, rgba(130,118,235,.2) 0%, rgba(55,55,120,0) 70%),
       radial-gradient(1300px 900px at 50% -14%, #232936 0%, #141822 34%, #0a0c11 68%, #030405 100%);
     color:#e6eaf1;
     font-family:"Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
@@ -25,8 +25,8 @@
   #stars{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
 
   .glow{position:fixed;border-radius:50%;filter:blur(100px);pointer-events:none;z-index:0;opacity:.16}
-  .glow-a{width:54vmax;height:54vmax;left:-20vmax;top:-24vmax;background:#91a4c4;animation:floatA 22s ease-in-out infinite}
-  .glow-b{width:46vmax;height:46vmax;right:-18vmax;bottom:-20vmax;background:#5d6b82;opacity:.13;animation:floatB 26s ease-in-out infinite}
+  .glow-a{width:54vmax;height:54vmax;left:-20vmax;top:-24vmax;background:#8b7cf0;animation:floatA 22s ease-in-out infinite}
+  .glow-b{width:46vmax;height:46vmax;right:-18vmax;bottom:-20vmax;background:#4c62b8;opacity:.15;animation:floatB 26s ease-in-out infinite}
   @keyframes floatA{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(6vmax,4vmax) scale(1.08)}}
   @keyframes floatB{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-5vmax,-4vmax) scale(1.1)}}
 
@@ -47,6 +47,9 @@
   .stack{position:relative;display:flex;align-items:center;justify-content:center}
 
   .orb{position:relative;display:flex;align-items:center;justify-content:center;
+    --a1:rgba(150,136,255,.44);--a2:rgba(84,72,200,.26);--ah:rgba(170,160,255,.36);
+    --glow:rgba(160,150,255,.42);--txtglow:rgba(150,160,220,.55);
+    --mist1:rgba(196,206,240,.34);--mist2:rgba(140,150,205,.28);
     padding-bottom:clamp(40px,9vw,64px);
     animation:orbFloat 7s ease-in-out infinite;will-change:transform}
   @keyframes orbFloat{
@@ -57,6 +60,12 @@
     72%{transform:translateY(1px) rotate(-.6deg) scale(.997)}
     100%{transform:translateY(0) rotate(0deg) scale(1)}
   }
+  .orb.aura-pos{--a1:rgba(255,214,140,.5);--a2:rgba(120,220,170,.26);--ah:rgba(255,220,150,.4);
+    --glow:rgba(255,215,140,.42);--txtglow:rgba(160,230,190,.5);--mist1:rgba(255,230,180,.32);--mist2:rgba(150,225,190,.24)}
+  .orb.aura-neg{--a1:rgba(255,110,150,.44);--a2:rgba(140,80,220,.3);--ah:rgba(255,130,170,.38);
+    --glow:rgba(255,120,160,.4);--txtglow:rgba(255,140,170,.5);--mist1:rgba(255,170,200,.3);--mist2:rgba(160,110,230,.26)}
+  .orb.aura-neu{--a1:rgba(110,175,255,.46);--a2:rgba(70,120,220,.3);--ah:rgba(130,190,255,.4);
+    --glow:rgba(120,180,255,.4);--txtglow:rgba(140,190,255,.5);--mist1:rgba(170,205,255,.32);--mist2:rgba(90,140,230,.26)}
   .orb.hop{animation:orbHop 1s cubic-bezier(.25,.7,.35,1)}
   @keyframes orbHop{
     0%{transform:translateY(0) scale(1,1) rotate(0deg)}
@@ -70,14 +79,14 @@
 
   .aura{position:absolute;left:50%;top:42%;width:160%;aspect-ratio:1;transform:translate(-50%,-50%);
     border-radius:50%;z-index:0;pointer-events:none;
-    background:radial-gradient(closest-side, rgba(190,205,230,.34) 0%, rgba(110,125,150,.16) 42%, rgba(40,46,58,0) 72%);
-    filter:blur(22px);opacity:.75;animation:auraPulse 4.6s ease-in-out infinite;transition:opacity .3s}
+    background:radial-gradient(closest-side, var(--a1) 0%, var(--a2) 42%, rgba(20,24,40,0) 72%);
+    filter:blur(24px);opacity:.85;animation:auraPulse 4.6s ease-in-out infinite;transition:opacity .3s}
   @keyframes auraPulse{0%,100%{opacity:.6;transform:translate(-50%,-50%) scale(1)}50%{opacity:.9;transform:translate(-50%,-50%) scale(1.06)}}
   .orb.thinking .aura{animation:auraPulse 1s ease-in-out infinite;opacity:1}
 
   .halo{position:absolute;left:50%;top:42%;width:138%;aspect-ratio:1;transform:translate(-50%,-50%);
     border-radius:50%;z-index:1;pointer-events:none;opacity:.55;
-    background:conic-gradient(from 20deg, rgba(210,222,240,0) 0%, rgba(210,222,240,.36) 18%, rgba(160,178,200,.28) 38%, rgba(120,135,155,.24) 58%, rgba(200,214,235,.32) 78%, rgba(210,222,240,0) 100%);
+    background:conic-gradient(from 20deg, rgba(255,255,255,0) 0%, var(--ah) 18%, rgba(255,255,255,.06) 38%, var(--ah) 58%, rgba(255,255,255,.05) 78%, rgba(255,255,255,0) 100%);
     filter:blur(32px);animation:haloSpin 20s linear infinite}
   @keyframes haloSpin{to{transform:translate(-50%,-50%) rotate(360deg)}}
   .orb.thinking .halo{animation-duration:3s}
@@ -94,9 +103,9 @@
       inset 30px 34px 70px rgba(200,212,230,.16),
       0 0 0 1px rgba(200,212,230,.28),
       0 30px 54px rgba(0,0,0,.8),
-      0 0 42px rgba(190,205,230,.34),
-      0 0 110px rgba(120,140,170,.24),
-      0 0 220px rgba(70,85,110,.18);
+      0 0 42px var(--glow),
+      0 0 110px var(--a2),
+      0 0 220px var(--a2);
     transition:box-shadow .4s}
   .ball:focus-visible{box-shadow:0 0 0 3px rgba(200,214,235,.7), 0 0 70px rgba(160,180,210,.45)}
   .orb.thinking .ball{
@@ -126,6 +135,10 @@
   .eye.blink{transform:scaleY(.06)}
   .eye.glance{transform:translate(3px,1.5px)}
   .eyes.look .eye{transform:translate(0,1.5px)}
+  .pupil{transition:transform .2s ease}
+  .eyes.closed .eye{transform:scaleY(.06)}
+  .eyes.lit{animation:none;opacity:1;
+    filter:drop-shadow(0 0 10px rgba(228,240,255,.95)) drop-shadow(0 0 30px rgba(150,185,235,.7)) drop-shadow(0 0 70px rgba(100,140,220,.5))}
   .iris{animation:irisGlow 3.8s ease-in-out infinite}
   .iris-r{animation-delay:-1.9s}
   @keyframes irisGlow{0%,100%{opacity:.55}50%{opacity:1}}
@@ -185,7 +198,7 @@
   .g4{left:12%;top:7.5%;width:42%;height:17%;border-top:2px solid rgba(230,238,250,.5);border-radius:50%;
     transform:rotate(-26deg);filter:blur(1.5px);opacity:.7}
   .core{position:absolute;left:50%;top:52%;width:48%;height:48%;transform:translate(-50%,-50%);border-radius:50%;z-index:1;
-    background:radial-gradient(closest-side, rgba(222,234,250,.42), rgba(150,168,195,.2) 46%, rgba(120,138,168,0) 70%);
+    background:radial-gradient(closest-side, rgba(222,234,250,.42), var(--a2) 46%, rgba(120,138,168,0) 70%);
     filter:blur(14px);mix-blend-mode:screen;pointer-events:none;animation:corePulse 4.2s ease-in-out infinite}
   @keyframes corePulse{0%,100%{opacity:.45;transform:translate(-50%,-50%) scale(.9)}50%{opacity:.9;transform:translate(-50%,-50%) scale(1.1)}}
   .orb.thinking .core{animation-duration:.9s}
@@ -201,11 +214,13 @@
     padding:0 12%;pointer-events:none;
     font-family:Georgia,"Times New Roman",serif;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
     font-size:clamp(22px,5.4vw,34px);line-height:1.12;color:#f4f7fb;
-    text-shadow:0 0 14px rgba(210,224,244,.85), 0 0 40px rgba(120,145,185,.6)}
+    text-shadow:0 0 14px rgba(224,234,250,.85), 0 0 42px var(--txtglow)}
   .ball-text.long{font-size:clamp(15px,3.9vw,23px);letter-spacing:.05em}
+  .ball-text.xlong{font-size:clamp(13px,3.4vw,19px);letter-spacing:.03em}
   .ball-text.ans{animation:ansPop .6s cubic-bezier(.2,1.35,.4,1) both}
-  .ball-text.ans.pos{color:#e4fff4;text-shadow:0 0 16px rgba(120,240,200,.85), 0 0 46px rgba(70,200,160,.55)}
-  .ball-text.ans.neg{color:#ffe6ef;text-shadow:0 0 16px rgba(255,140,190,.85), 0 0 46px rgba(220,100,150,.5)}
+  .ball-text.ans.pos{color:#fff0cf;text-shadow:0 0 16px rgba(255,214,130,.9), 0 0 46px rgba(120,225,170,.55)}
+  .ball-text.ans.neg{color:#ffdfe8;text-shadow:0 0 16px rgba(255,140,180,.9), 0 0 46px rgba(180,110,255,.5)}
+  .ball-text.ans.neu{color:#dbeaff;text-shadow:0 0 16px rgba(130,185,255,.9), 0 0 46px rgba(90,140,240,.55)}
   @keyframes ansPop{0%{transform:scale(.8);opacity:0;filter:blur(8px)}60%{transform:scale(1.07);opacity:1;filter:blur(0)}100%{transform:scale(1)}}
   .orb.thinking .ball-text{opacity:.75;animation:blink 1s ease-in-out infinite}
   @keyframes blink{0%,100%{opacity:.35}50%{opacity:.95}}
@@ -234,6 +249,29 @@
   .ring-wave.go{animation:ringGo .9s ease-out both}
   @keyframes ringGo{0%{transform:translate(-50%,-50%) scale(.45);opacity:.9}100%{transform:translate(-50%,-50%) scale(1.6);opacity:0}}
 
+  /* клубящийся туман внутри шара */
+  .mist{position:absolute;inset:0;z-index:0;pointer-events:none;mix-blend-mode:screen;opacity:.8}
+  .mist i{position:absolute;border-radius:50%;filter:blur(20px);will-change:transform,opacity}
+  .mist i:nth-child(1){width:74%;height:46%;left:2%;top:14%;background:radial-gradient(closest-side, var(--mist1), rgba(0,0,0,0) 72%);animation:mistA 15s ease-in-out infinite alternate}
+  .mist i:nth-child(2){width:70%;height:42%;right:4%;bottom:12%;background:radial-gradient(closest-side, var(--mist2), rgba(0,0,0,0) 72%);animation:mistB 19s ease-in-out infinite alternate}
+  @keyframes mistA{0%{transform:translate(-6%,4%) rotate(-8deg) scale(.95);opacity:.55}50%{opacity:.9}100%{transform:translate(10%,-6%) rotate(12deg) scale(1.12);opacity:.6}}
+  @keyframes mistB{0%{transform:translate(8%,-4%) rotate(6deg) scale(1.05);opacity:.6}50%{opacity:.95}100%{transform:translate(-10%,6%) rotate(-10deg) scale(.92);opacity:.55}}
+  .orb.thinking .mist i{animation-duration:2.4s, 2.8s}
+
+  .flash{position:absolute;inset:0;border-radius:50%;z-index:3;pointer-events:none;opacity:0;mix-blend-mode:screen;
+    background:radial-gradient(closest-side, rgba(255,255,255,.98) 0%, rgba(215,230,250,.75) 38%, rgba(140,165,205,.22) 66%, rgba(0,0,0,0) 78%)}
+  .flash.go{animation:flashGo .55s ease-out both}
+  @keyframes flashGo{0%{opacity:0;transform:scale(.55)}38%{opacity:1;transform:scale(1.06)}100%{opacity:0;transform:scale(1.22)}}
+
+  /* тонкая геометрия вокруг шара: орбиты, фазы Луны, созвездия */
+  .orbit-layer{position:absolute;left:50%;top:0;width:100%;aspect-ratio:1;transform:translateX(-50%);z-index:1;pointer-events:none}
+  .orbit-layer svg{position:absolute;left:50%;top:50%;width:146%;height:146%;transform:translate(-50%,-50%);overflow:visible}
+  .orbit-layer .ring1{transform-box:view-box;transform-origin:50% 50%;animation:orbitSpin 80s linear infinite;will-change:transform}
+  @keyframes orbitSpin{to{transform:rotate(360deg)}}
+  .orbit-layer .moon{animation:moonGlow 6s ease-in-out infinite}
+  .orbit-layer .moon-r{animation-delay:-3s}
+  @keyframes moonGlow{0%,100%{opacity:.4}50%{opacity:.85}}
+
   /* серебряная подставка */
   .cradle{position:absolute;left:50%;bottom:0;width:min(64vw,322px);height:auto;z-index:3;pointer-events:none;
     transform:translateX(-50%);
@@ -241,34 +279,82 @@
 
   /* поле вопроса */
   .ask{width:min(100%,470px);position:relative;z-index:6;animation:rise .9s .15s ease both}
-  .ask form{display:flex;gap:10px}
-  .ask input{flex:1;min-width:0;padding:15px 18px;border-radius:16px;font-size:16px;color:#e8edf5;outline:none;
+  .ask form{display:flex;gap:10px;align-items:stretch}
+  .field{position:relative;flex:1;min-width:0;display:flex}
+  .ask input{width:100%;min-width:0;padding:15px 68px 15px 18px;border-radius:16px;font-size:16px;color:#e8edf5;outline:none;
     border:1px solid rgba(170,184,204,.35);
-    background:rgba(16,19,25,.66);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+    background:rgba(16,19,25,.62);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
     box-shadow:inset 0 0 22px rgba(60,75,105,.22)}
   .ask input::placeholder{color:#7f8896}
   .ask input:focus{border-color:#b9c6d9;box-shadow:0 0 0 3px rgba(160,180,210,.2), inset 0 0 22px rgba(60,75,105,.28)}
-  .ask button{padding:0 22px;border:0;border-radius:16px;font-size:15px;font-weight:800;letter-spacing:.02em;cursor:pointer;color:#14171d;
-    background:linear-gradient(135deg,#eef2f8 0%,#a8b3c4 100%);
-    box-shadow:0 8px 26px rgba(0,0,0,.55), 0 0 22px rgba(170,190,220,.25);transition:transform .15s, filter .15s}
-  .ask button:hover{filter:brightness(1.08)}
-  .ask button:active{transform:scale(.96)}
-  .ask button:disabled{opacity:.55;cursor:default}
-  .hint{margin:10px 0 0;text-align:center;font-size:12.5px;color:#7f8896}
+  .inbtn{position:absolute;top:50%;transform:translateY(-50%);width:30px;height:30px;border-radius:50%;border:0;background:transparent;
+    color:#8f99a8;font-size:15px;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;line-height:1;
+    transition:opacity .18s, background .18s, color .18s}
+  #clear{right:34px;opacity:0;pointer-events:none;font-size:13px}
+  .field.has-text #clear{opacity:1;pointer-events:auto}
+  #dice{right:3px;font-size:16px;background:rgba(255,255,255,.05);border:1px solid rgba(180,195,220,.18)}
+  .inbtn:hover{background:rgba(255,255,255,.1);color:#e8eef7}
+  .inbtn:active{transform:translateY(-50%) scale(.94)}
+  #send{padding:0 20px;border-radius:16px;font-size:15px;font-weight:700;letter-spacing:.02em;cursor:pointer;color:#e9eff8;
+    border:1px solid rgba(190,208,235,.42);
+    background:linear-gradient(180deg, rgba(200,215,240,.16), rgba(140,160,195,.08));
+    backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+    box-shadow:0 8px 24px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.18), 0 0 20px rgba(160,185,225,.12);
+    transition:transform .15s, box-shadow .2s, background .2s}
+  #send:hover{background:linear-gradient(180deg, rgba(210,225,248,.24), rgba(150,170,205,.12));box-shadow:0 8px 26px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.24), 0 0 26px rgba(170,195,235,.25)}
+  #send:active{transform:scale(.96)}
+  #send:disabled{opacity:.55;cursor:default}
+  .actions{display:flex;justify-content:center;margin-top:9px}
+  .ghost{border:1px solid rgba(180,198,225,.3);background:rgba(20,24,33,.5);color:#c8d3e4;font-size:12.5px;font-weight:600;
+    padding:8px 16px;border-radius:12px;cursor:pointer;transition:opacity .2s, background .2s, border-color .2s, transform .15s;
+    backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+  .ghost:hover:not(:disabled){background:rgba(200,215,240,.12);border-color:rgba(200,215,240,.45)}
+  .ghost:active{transform:scale(.96)}
+  .ghost:disabled{opacity:.4;cursor:default}
+  .hint{margin:8px 0 0;text-align:center;font-size:11.5px;color:#7f8896}
+
+  /* режимы характера гадалки */
+  .modes{position:relative;z-index:3;display:flex;gap:6px;justify-content:center;margin:8px 0 0;padding:4px;border-radius:16px;
+    background:rgba(18,22,30,.55);border:1px solid rgba(170,185,210,.16);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+    animation:rise .9s .08s ease both}
+  .mode{border:0;background:transparent;color:#939dae;font-size:12.5px;font-weight:600;letter-spacing:.02em;padding:7px 11px;border-radius:12px;
+    cursor:pointer;transition:color .2s, background .2s, box-shadow .2s;white-space:nowrap}
+  .mode:hover{color:#dfe7f2}
+  .mode.active{color:#f2f6fc;background:linear-gradient(180deg, rgba(200,215,240,.18), rgba(140,160,195,.08));
+    box-shadow:inset 0 0 0 1px rgba(190,208,235,.3), 0 0 16px rgba(150,175,220,.18)}
+
+  /* окно «Поделиться» */
+  .modal{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;padding:18px;
+    background:rgba(4,6,10,.78);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity .22s}
+  .modal.show{opacity:1;pointer-events:auto}
+  .modal-card{position:relative;width:min(100%,340px);max-height:100%;display:flex;flex-direction:column;align-items:center;gap:12px;
+    transform:translateY(10px) scale(.97);transition:transform .25s cubic-bezier(.2,1.1,.4,1)}
+  .modal.show .modal-card{transform:none}
+  #shareImg{width:100%;max-height:62vh;border-radius:18px;display:block;box-shadow:0 20px 50px rgba(0,0,0,.7), 0 0 0 1px rgba(190,208,235,.22)}
+  .modal-x{position:absolute;top:-8px;right:-8px;z-index:2;width:34px;height:34px;border-radius:50%;border:1px solid rgba(190,208,235,.3);
+    background:rgba(16,20,28,.92);color:#dfe7f2;font-size:14px;cursor:pointer}
+  .modal-btns{display:flex;gap:10px;width:100%}
+  .mbtn{flex:1;display:flex;align-items:center;justify-content:center;height:44px;border-radius:14px;font-size:14px;font-weight:700;
+    text-decoration:none;cursor:pointer;color:#e9eff8;border:1px solid rgba(190,208,235,.35);background:rgba(22,27,37,.75);
+    transition:background .2s, transform .15s}
+  .mbtn.primary{color:#14181f;background:linear-gradient(135deg,#eef2f8,#a8b3c4);border-color:transparent}
+  .mbtn:active{transform:scale(.97)}
 
   .spark{position:fixed;z-index:7;pointer-events:none;font-size:14px;color:#e3eaf5;
     text-shadow:0 0 12px #b9c8de;animation:sparkFly .9s ease-out forwards}
   @keyframes sparkFly{from{transform:translate(-50%,-50%) scale(1);opacity:1}
     to{transform:translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(.2);opacity:0}}
 
-  @media (max-height:660px){
+  @media (max-height:700px){
     .top h1{font-size:26px}
     .top p{display:none}
-    .ball{width:min(54vw,250px)}
-    .cradle{width:min(50vw,240px)}
+    .ball{width:min(58vw,270px)}
+    .cradle{width:min(52vw,250px)}
+    .hint{display:none}
+    .modes{margin-top:4px}
   }
   @media (prefers-reduced-motion:reduce){
-    .orb,.glow-a,.glow-b,.swirl,.aura,.halo,.eyes,.iris,.heart,.star-eye{animation:none!important}
+    .orb,.glow-a,.glow-b,.swirl,.aura,.halo,.eyes,.iris,.heart,.star-eye,.mist i,.ring1,.moon{animation:none!important}
     .eyes.mode-hearts .eye,.eyes.mode-stars .eye{animation:none!important;opacity:0}
     .eyes.eyes-back .eye{animation:none!important;opacity:1}
   }
@@ -285,6 +371,12 @@
   <p>Магический шар ответит на твой вопрос</p>
 </header>
 
+<nav class="modes" id="modes" aria-label="Характер гадалки">
+  <button type="button" class="mode active" data-mode="mystic">🔮 Мистик</button>
+  <button type="button" class="mode" data-mode="sarcasm">😈 Сарказм</button>
+  <button type="button" class="mode" data-mode="love">❤️ Любовь</button>
+</nav>
+
 <main class="stage">
   <div class="stack">
 
@@ -293,8 +385,10 @@
         <path d="M4 38 C24 18 46 10 68 10 C90 10 112 18 132 38 C112 58 90 66 68 66 C46 66 24 58 4 38 Z"
               fill="none" stroke="#d5e1f2" stroke-width="3.2" stroke-linejoin="round"/>
         <circle class="iris" cx="68" cy="38" r="19" fill="none" stroke="#9fc3ee" stroke-width="2.4"/>
-        <circle cx="68" cy="38" r="7" fill="none" stroke="#d5e1f2" stroke-width="2.4"/>
-        <circle cx="60" cy="30" r="2.6" fill="#ffffff"/>
+        <g class="pupil">
+          <circle cx="68" cy="38" r="7" fill="none" stroke="#d5e1f2" stroke-width="2.4"/>
+          <circle cx="60" cy="30" r="2.6" fill="#ffffff"/>
+        </g>
         <path d="M12 28 L3 20 M20 18 L12 8 M34 11 L30 1"
               fill="none" stroke="#d5e1f2" stroke-width="2.8" stroke-linecap="round"/>
       </g>
@@ -304,8 +398,10 @@
           <path d="M4 38 C24 18 46 10 68 10 C90 10 112 18 132 38 C112 58 90 66 68 66 C46 66 24 58 4 38 Z"
                 fill="none" stroke="#d5e1f2" stroke-width="3.2" stroke-linejoin="round"/>
           <circle class="iris iris-r" cx="68" cy="38" r="19" fill="none" stroke="#9fc3ee" stroke-width="2.4"/>
-          <circle cx="68" cy="38" r="7" fill="none" stroke="#d5e1f2" stroke-width="2.4"/>
-          <circle cx="76" cy="30" r="2.6" fill="#ffffff"/>
+          <g class="pupil">
+            <circle cx="68" cy="38" r="7" fill="none" stroke="#d5e1f2" stroke-width="2.4"/>
+            <circle cx="76" cy="30" r="2.6" fill="#ffffff"/>
+          </g>
           <path d="M124 28 L133 20 M116 18 L124 8 M102 11 L106 1"
                 fill="none" stroke="#d5e1f2" stroke-width="2.8" stroke-linecap="round"/>
         </g>
@@ -348,6 +444,7 @@
       <div class="swirl">
         <i class="neb n1"></i><i class="neb n2"></i><i class="neb n3"></i>
       </div>
+      <div class="mist" aria-hidden="true"><i></i><i></i></div>
       <canvas class="dust" id="dust"></canvas>
       <div class="core"></div>
       <div class="rim"></div>
@@ -356,7 +453,35 @@
       <div class="gloss g2"></div>
       <div class="gloss g3"></div>
       <div class="gloss g4"></div>
+      <div class="flash" id="flash"></div>
       <div class="ball-text" id="ballText">Гадай</div>
+    </div>
+
+    <div class="orbit-layer" aria-hidden="true">
+      <svg viewBox="0 0 520 520">
+        <g fill="none" stroke="#c3d2e6" stroke-linecap="round">
+          <circle cx="260" cy="260" r="240" stroke-opacity=".13" stroke-width="1"/>
+          <circle cx="260" cy="260" r="214" stroke-opacity=".3" stroke-width="1.2" stroke-dasharray="1 9"/>
+          <ellipse cx="260" cy="260" rx="250" ry="86" stroke-opacity=".2" stroke-width="1" stroke-dasharray="3 7" transform="rotate(-24 260 260)"/>
+        </g>
+        <g class="ring1" fill="none" stroke="#dbe7f7" stroke-opacity=".55" stroke-width="1.6" stroke-dasharray="2 30">
+          <circle cx="260" cy="260" r="214"/>
+        </g>
+        <g class="moon moon-l" fill="none" stroke="#dbe6f6" stroke-width="1.8" stroke-linejoin="round" opacity=".6">
+          <path d="M40 202 A26 26 0 1 0 40 254 A20 26 0 1 1 40 202 Z"/>
+        </g>
+        <g class="moon moon-r" fill="none" stroke="#dbe6f6" stroke-width="1.8" stroke-linejoin="round" opacity=".6" transform="translate(520 0) scale(-1 1)">
+          <path d="M40 202 A26 26 0 1 0 40 254 A20 26 0 1 1 40 202 Z"/>
+        </g>
+        <g fill="none" stroke="#d3deee" stroke-width="1.1" stroke-opacity=".4" stroke-linejoin="round">
+          <polyline points="58,62 34,108 66,150 40,196"/>
+          <polyline points="462,62 486,108 454,150 480,196"/>
+        </g>
+        <g fill="#e2ebf8" fill-opacity=".75">
+          <circle cx="58" cy="62" r="2.2"/><circle cx="34" cy="108" r="1.7"/><circle cx="66" cy="150" r="2.3"/><circle cx="40" cy="196" r="1.6"/>
+          <circle cx="462" cy="62" r="2.2"/><circle cx="486" cy="108" r="1.7"/><circle cx="454" cy="150" r="2.3"/><circle cx="480" cy="196" r="1.6"/>
+        </g>
+      </svg>
     </div>
 
     <div class="ring-wave" id="wave"></div>
@@ -398,20 +523,82 @@
 
 <footer class="ask">
   <form id="form" autocomplete="off">
-    <input id="q" type="text" placeholder="Задай свой вопрос…" maxlength="200" enterkeyhint="send">
+    <div class="field" id="field">
+      <input id="q" type="text" placeholder="Задай вопрос…" maxlength="200" enterkeyhint="send" autocomplete="off">
+      <button type="button" class="inbtn" id="clear" aria-label="Очистить вопрос" title="Очистить">✕</button>
+      <button type="button" class="inbtn" id="dice" aria-label="Случайный вопрос" title="Случайный вопрос">🎲</button>
+    </div>
     <button type="submit" id="send">Спросить</button>
   </form>
-  <p class="hint">Напиши вопрос и нажми на шар или «Спросить»</p>
+  <div class="actions">
+    <button type="button" id="share" class="ghost" disabled>↗ Поделиться</button>
+  </div>
+  <p class="hint">Задай вопрос и нажми на шар · или потряси телефон</p>
 </footer>
+
+<div class="modal" id="modal" aria-hidden="true">
+  <div class="modal-card">
+    <button type="button" class="modal-x" id="modalClose" aria-label="Закрыть">✕</button>
+    <img id="shareImg" alt="Картинка с ответом шара" draggable="false">
+    <div class="modal-btns">
+      <button type="button" class="mbtn primary" id="shareGo">Поделиться</button>
+      <a class="mbtn" id="shareDl" download="gadalka.png">Скачать</a>
+    </div>
+  </div>
+</div>
 
 <script>
 (function(){
   "use strict";
 
-  /* ---------- ответы шара ---------- */
-  var ANSWERS  = ["Да","Абсолютно да","Точно нет","Нет","Наверно","Возможно","Не точно","Может быть","Скорее нет"];
-  var POSITIVE = ["Да","Абсолютно да"];
-  var NEGATIVE = ["Скорее нет","Не точно"];
+  var tg = (window.Telegram && window.Telegram.WebApp) ? window.Telegram.WebApp : null;
+  try { if (tg) { tg.ready(); tg.expand(); } } catch(e){}
+
+  /* ---------- случайные вопросы для кубика ---------- */
+  var QUESTIONS = [
+    "Написать бывшему?",
+    "Будет ли премия в этом месяце?",
+    "Он(а) мне напишет?",
+    "Стоит ли менять работу?",
+    "Меня ждёт удача завтра?",
+    "Стоит ли стричься?",
+    "Будет ли счастье в этом году?",
+    "Сдать ли экзамен?",
+    "Купить ли ту самую вещь?",
+    "Удастся ли переезд?",
+    "Помиримся ли мы?",
+    "Сбудется ли желание?",
+    "Стоит ли рискнуть?",
+    "Будет ли снег на праздники?",
+    "Он(а) меня любит?",
+    "Выйдет ли что-то из этой идеи?",
+    "Найдётся ли потерянная вещь?",
+    "Стоит ли писать первым?",
+    "Будет ли путешествие в этом году?",
+    "Мне повезёт сегодня?"
+  ];
+
+  /* ---------- ответы шара и характеры ---------- */
+  var MODES = {
+    mystic: {
+      pos: ["Да — звёзды сошлись", "Скорее да, чем нет", "Шансы велики", "Звёзды благоволят", "Это случится"],
+      neg: ["Скорее нет, чем да", "Звёзды ещё не сошлись", "Не в этот раз", "Путь закрыт", "Туман скрывает ответ"],
+      neu: ["Туман скрывает ответ", "Всё решит время", "Знаки противоречивы", "Судьба молчит", "Всё в твоих руках"]
+    },
+    sarcasm: {
+      pos: ["Ну да, как же. Ладно, да", "Да. Но это не точно", "Звёзды за. Не спорь", "Хорошо, уговорил — да", "Шансы есть. Даже у тебя"],
+      neg: ["Сам такой", "Даже шар в шоке", "Нет. И не проси", "Мечтать не вредно", "Спроси у мамы"],
+      neu: ["Шар ушёл подумать", "Пятьдесят на пятьдесят", "Да кто тебя знает", "Может быть. Или нет", "Без комментариев"]
+    },
+    love: {
+      pos: ["Сердце говорит — да", "Взаимность уже рядом", "Он(а) думает о тебе", "Искра есть — раздувай", "Любовь на твоей стороне"],
+      neg: ["Сердце шепчет — нет", "Лучше отпусти", "Искра пока не твоя", "Это не он(а)", "Подожди — сейчас не время"],
+      neu: ["Чувства в тумане", "Сердце молчит", "Всё решит разговор", "Дай время — и увидишь", "Любовь любит паузу"]
+    }
+  };
+
+  var currentMode = "mystic";
+  var lastQA = null;
 
   function norm(s){ return (s || "").toLowerCase().replace(/ё/g, "е").replace(/\s+/g, " ").trim(); }
   function rnd(arr){ return arr[Math.floor(Math.random() * arr.length)]; }
@@ -420,25 +607,76 @@
   }
 
   /* Тайное правило:
-     - Матвей + Лера            -> «Скорее нет» / «Не точно»
-     - Матвей + Диана или «я»   -> «Да» / «Абсолютно да»
-     - всё остальное            -> наугад из всех ответов */
-  function pickAnswer(question){
+     - Матвей + Лера            -> плохой ответ
+     - Матвей + Диана или «я»   -> хороший ответ
+     - всё остальное            -> наугад из ответов выбранного характера */
+  function pickAnswer(question, modeKey){
+    var m = MODES[modeKey || currentMode] || MODES.mystic;
     var s = norm(question);
     var aboutMatvey = /матве/.test(s);
-    if (aboutMatvey && /лер/.test(s)) return rnd(NEGATIVE);
-    if (aboutMatvey && (/диан/.test(s) || hasFirstPerson(s))) return rnd(POSITIVE);
-    return rnd(ANSWERS);
+    var kind;
+    if (aboutMatvey && /лер/.test(s)) kind = "neg";
+    else if (aboutMatvey && (/диан/.test(s) || hasFirstPerson(s))) kind = "pos";
+    else {
+      var r = Math.random();
+      kind = r < 0.30 ? "pos" : (r < 0.68 ? "neg" : "neu");
+    }
+    return { text: rnd(m[kind]), kind: kind };
   }
 
+  /* ---------- элементы ---------- */
   var orb      = document.getElementById("orb");
   var ball     = document.getElementById("ball");
   var ballText = document.getElementById("ballText");
   var wave     = document.getElementById("wave");
+  var flashEl  = document.getElementById("flash");
   var input    = document.getElementById("q");
   var sendBtn  = document.getElementById("send");
   var form     = document.getElementById("form");
+  var field    = document.getElementById("field");
+  var clearBtn = document.getElementById("clear");
+  var diceBtn  = document.getElementById("dice");
+  var shareBtn = document.getElementById("share");
+  var eyesSvg  = document.getElementById("eyes");
+  var pupils   = document.querySelectorAll(".pupil");
+  var modesNav = document.getElementById("modes");
+  var modal    = document.getElementById("modal");
+  var shareImg = document.getElementById("shareImg");
+  var shareGo  = document.getElementById("shareGo");
+  var shareDl  = document.getElementById("shareDl");
+  var modalX   = document.getElementById("modalClose");
   var busy     = false;
+
+  /* ---------- тактильный отклик ---------- */
+  function haptic(kind){
+    try {
+      if (tg && tg.HapticFeedback){
+        if (kind === "light" || kind === "medium" || kind === "heavy" || kind === "rigid" || kind === "soft") tg.HapticFeedback.impactOccurred(kind);
+        else if (kind === "select") tg.HapticFeedback.selectionChanged();
+        else tg.HapticFeedback.notificationOccurred(kind);
+        return;
+      }
+    } catch(e){}
+    try { if (navigator.vibrate) navigator.vibrate(kind === "rigid" ? 30 : 12); } catch(e){}
+  }
+
+  /* ---------- глаза: зрачки следят за текстом ---------- */
+  function setGaze(x, y){
+    for (var i = 0; i < pupils.length; i++){
+      pupils[i].style.transform = "translate(" + x.toFixed(2) + "px," + y.toFixed(2) + "px)";
+    }
+  }
+  function updateField(){
+    var v = input.value || "";
+    field.classList.toggle("has-text", v.length > 0);
+    if (v.length){
+      var dx = Math.min(4.6, 0.9 + v.length * 0.22);
+      var wob = Math.sin(v.length * 1.7) * 0.8;
+      setGaze(dx, 1.6 + wob * 0.5);
+    } else {
+      setGaze(0, 0);
+    }
+  }
 
   function burst(){
     var r = ball.getBoundingClientRect();
@@ -458,12 +696,19 @@
     }
   }
 
-  function showAnswer(text){
+  function flashBall(){
+    flashEl.classList.remove("go");
+    void flashEl.offsetWidth;
+    flashEl.classList.add("go");
+  }
+
+  function showAnswer(res, q){
+    lastQA = { q: q, a: res.text, kind: res.kind };
     ballText.className = "ball-text";
-    ballText.textContent = text;
-    if (text.length > 9) ballText.classList.add("long");
-    if (POSITIVE.indexOf(text) !== -1) ballText.classList.add("pos");
-    if (NEGATIVE.indexOf(text) !== -1) ballText.classList.add("neg");
+    ballText.textContent = res.text;
+    if (res.text.length > 9) ballText.classList.add("long");
+    if (res.text.length > 20) ballText.classList.add("xlong");
+    ballText.classList.add(res.kind);
     void ballText.offsetWidth;            /* перезапуск анимации */
     ballText.classList.add("ans");
 
@@ -471,8 +716,12 @@
     void wave.offsetWidth;
     wave.classList.add("go");
 
+    flashBall();
     burst();
-    if (navigator.vibrate) { try { navigator.vibrate(25); } catch(e){} }
+    orb.classList.remove("aura-pos", "aura-neg", "aura-neu");
+    orb.classList.add("aura-" + res.kind);
+    shareBtn.disabled = false;
+    haptic("rigid");
   }
 
   function ask(text){
@@ -484,18 +733,27 @@
       setTimeout(function(){ input.style.borderColor = ""; }, 600);
       return;
     }
+    requestMotion();
     busy = true;
     sendBtn.disabled = true;
+    shareBtn.disabled = true;
+    haptic("light");
+    orb.classList.remove("aura-pos", "aura-neg", "aura-neu");
     ballText.className = "ball-text";
     ballText.textContent = "…";
     orb.classList.add("thinking");
     ball.classList.add("shaking");
+    eyesSvg.classList.remove("lit");
+    eyesSvg.classList.add("closed");
+    setTimeout(function(){ eyesSvg.classList.remove("closed"); if (busy) eyesSvg.classList.add("lit"); }, 240);
 
-    var delay = 1700 + Math.random() * 900;
+    var delay = 1350 + Math.random() * 450;          /* пауза-интрига 1.35–1.8 с: вихрь, вспышка, ответ */
     setTimeout(function(){
       ball.classList.remove("shaking");
       orb.classList.remove("thinking");
-      showAnswer(pickAnswer(q));
+      eyesSvg.classList.remove("closed", "lit");
+      setGaze(0, 0);
+      showAnswer(pickAnswer(q, currentMode), q);
       busy = false;
       sendBtn.disabled = false;
     }, delay);
@@ -506,6 +764,185 @@
   ball.addEventListener("keydown", function(e){
     if (e.key === "Enter" || e.key === " "){ e.preventDefault(); ask(input.value); }
   });
+  input.addEventListener("input", updateField);
+  input.addEventListener("blur", function(){ if (!busy) setGaze(0, 0); });
+  clearBtn.addEventListener("click", function(){
+    input.value = "";
+    updateField();
+    input.focus();
+    haptic("light");
+  });
+  diceBtn.addEventListener("click", function(){
+    input.value = rnd(QUESTIONS);
+    updateField();
+    input.focus();
+    haptic("light");
+  });
+
+  /* ---------- характеры гадалки ---------- */
+  var PLACEHOLDERS = { mystic: "Задай вопрос…", sarcasm: "Ну, спроси…", love: "О любви?" };
+  function setMode(key){
+    if (!MODES[key]) return;
+    currentMode = key;
+    var btns = modesNav.querySelectorAll(".mode");
+    for (var i = 0; i < btns.length; i++){ btns[i].classList.toggle("active", btns[i].getAttribute("data-mode") === key); }
+    input.placeholder = PLACEHOLDERS[key] || "Задай вопрос…";
+  }
+  modesNav.addEventListener("click", function(e){
+    var b = e.target.closest ? e.target.closest(".mode") : null;
+    if (!b) return;
+    setMode(b.getAttribute("data-mode"));
+    haptic("select");
+  });
+
+  /* ---------- потрясти телефон — узнать ответ ---------- */
+  var motionAsked = false, motionOn = false, prevAcc = null, lastShakeTs = 0;
+  function onMotion(e){
+    var a = e.accelerationIncludingGravity || e.acceleration;
+    if (!a || a.x == null) return;
+    var now = Date.now();
+    if (prevAcc){
+      var dx = a.x - prevAcc.x, dy = a.y - prevAcc.y, dz = a.z - prevAcc.z;
+      var force = Math.sqrt(dx * dx + dy * dy + dz * dz);
+      if (force > 16 && now - lastShakeTs > 1500){
+        lastShakeTs = now;
+        if (!busy && !orb.classList.contains("thinking")){
+          haptic("medium");
+          var q = input.value.trim();
+          if (!q){ q = rnd(QUESTIONS); input.value = q; updateField(); }
+          ask(q);
+        }
+      }
+    }
+    prevAcc = { x: a.x, y: a.y, z: a.z };
+  }
+  function startMotion(){
+    if (motionOn) return;
+    motionOn = true;
+    window.addEventListener("devicemotion", onMotion, { passive: true });
+  }
+  function requestMotion(){
+    if (motionAsked) return;
+    motionAsked = true;
+    try {
+      if (typeof DeviceMotionEvent !== "undefined" && typeof DeviceMotionEvent.requestPermission === "function"){
+        DeviceMotionEvent.requestPermission().then(function(state){ if (state === "granted") startMotion(); }).catch(function(){});
+      } else if (typeof DeviceMotionEvent !== "undefined"){
+        startMotion();
+      }
+    } catch(e){ startMotion(); }
+  }
+  document.addEventListener("pointerdown", requestMotion, { once: true });
+
+  /* ---------- «Поделиться»: картинка «вопрос + ответ» ---------- */
+  var shareFile = null;
+  function wrapText(c, text, maxW){
+    var words = String(text || "").split(/\s+/), lines = [], cur = "";
+    for (var i = 0; i < words.length; i++){
+      var t = cur ? cur + " " + words[i] : words[i];
+      if (cur && c.measureText(t).width > maxW){ lines.push(cur); cur = words[i]; }
+      else cur = t;
+    }
+    if (cur) lines.push(cur);
+    return lines;
+  }
+  function drawShareCard(q, a, kind){
+    var W = 720, H = 960;
+    var cv = document.createElement("canvas");
+    cv.width = W; cv.height = H;
+    var c = cv.getContext("2d");
+    var bg = c.createLinearGradient(0, 0, 0, H);
+    bg.addColorStop(0, "#1b2231"); bg.addColorStop(.45, "#0d1119"); bg.addColorStop(1, "#050608");
+    c.fillStyle = bg; c.fillRect(0, 0, W, H);
+    var tint = kind === "pos" ? "rgba(255,214,140," : kind === "neg" ? "rgba(255,120,160," : "rgba(120,175,255,";
+    var rg = c.createRadialGradient(W / 2, 500, 20, W / 2, 500, 430);
+    rg.addColorStop(0, tint + ".28)"); rg.addColorStop(.6, tint + ".08)"); rg.addColorStop(1, tint + "0)");
+    c.fillStyle = rg; c.fillRect(0, 0, W, H);
+    for (var i = 0; i < 90; i++){
+      c.fillStyle = "rgba(225,232,244," + (0.15 + Math.random() * 0.6).toFixed(2) + ")";
+      c.beginPath(); c.arc(Math.random() * W, Math.random() * H, .4 + Math.random() * 1.6, 0, Math.PI * 2); c.fill();
+    }
+    c.textAlign = "center"; c.textBaseline = "middle";
+    c.fillStyle = "rgba(200,210,226,.85)"; c.font = '20px Georgia, "Times New Roman", serif';
+    c.fillText("✦   ✦   ✦", W / 2, 62);
+    c.fillStyle = "#e8eef7"; c.font = '700 42px Georgia, "Times New Roman", serif';
+    c.fillText("ГАДАЛКА", W / 2, 112);
+    c.fillStyle = "rgba(150,162,180,.9)"; c.font = '600 16px "Segoe UI", Arial, sans-serif';
+    c.fillText("В О П Р О С", W / 2, 186);
+    c.fillStyle = "#eef2f8"; c.font = '600 28px "Segoe UI", Arial, sans-serif';
+    var qLines = wrapText(c, "«" + q + "»", 560);
+    if (qLines.length > 5){ qLines = qLines.slice(0, 5); qLines[4] = qLines[4].replace(/\s+\S*$/, "") + " …»"; }
+    var qy = 232;
+    for (var j = 0; j < qLines.length; j++){ c.fillText(qLines[j], W / 2, qy); qy += 38; }
+    var cy = 566;
+    var g = c.createRadialGradient(W / 2 - 44, cy - 64, 8, W / 2, cy, 162);
+    g.addColorStop(0, "rgba(124,136,160,.55)"); g.addColorStop(.55, "rgba(40,46,60,.68)"); g.addColorStop(1, "rgba(6,8,12,.92)");
+    c.fillStyle = g; c.beginPath(); c.arc(W / 2, cy, 160, 0, Math.PI * 2); c.fill();
+    c.lineWidth = 2.5; c.strokeStyle = "rgba(220,230,245,.55)";
+    c.beginPath(); c.arc(W / 2, cy, 160, 0, Math.PI * 2); c.stroke();
+    var gl = c.createRadialGradient(W / 2 - 64, cy - 80, 2, W / 2 - 64, cy - 80, 64);
+    gl.addColorStop(0, "rgba(255,255,255,.85)"); gl.addColorStop(1, "rgba(255,255,255,0)");
+    c.fillStyle = gl; c.beginPath(); c.arc(W / 2 - 64, cy - 80, 64, 0, Math.PI * 2); c.fill();
+    var up = a.toUpperCase();
+    var fs = up.length <= 10 ? 54 : (up.length <= 20 ? 42 : 34);
+    c.font = "700 " + fs + 'px Georgia, "Times New Roman", serif';
+    var aLines = wrapText(c, up, 268);
+    var lineH = fs * 1.15, startY = cy - (aLines.length - 1) * lineH / 2;
+    c.shadowColor = kind === "pos" ? "rgba(255,205,120,.95)" : (kind === "neg" ? "rgba(255,120,170,.95)" : "rgba(120,180,255,.95)");
+    c.shadowBlur = 26;
+    c.fillStyle = kind === "pos" ? "#ffe9c2" : (kind === "neg" ? "#ffd7e2" : "#d5e6ff");
+    for (var k = 0; k < aLines.length; k++) c.fillText(aLines[k], W / 2, startY + k * lineH);
+    c.shadowBlur = 0; c.shadowColor = "transparent";
+    c.fillStyle = "rgba(160,172,190,.9)"; c.font = '500 20px "Segoe UI", Arial, sans-serif';
+    c.fillText("Задай свой вопрос шару", W / 2, 816);
+    c.fillStyle = "rgba(205,218,238,.95)"; c.font = '600 22px "Segoe UI", Arial, sans-serif';
+    c.fillText("t.me/Tarolog_valt_bot", W / 2, 858);
+    c.fillStyle = "rgba(140,152,170,.6)"; c.font = '16px "Segoe UI", Arial, sans-serif';
+    c.fillText("Гадалка · магический шар", W / 2, 906);
+    return cv;
+  }
+  function openShare(){
+    if (!lastQA) return;
+    var cv = drawShareCard(lastQA.q, lastQA.a, lastQA.kind);
+    var url = cv.toDataURL("image/png");
+    shareImg.src = url;
+    shareDl.href = url;
+    shareFile = null;
+    try { cv.toBlob(function(blob){ if (blob){ try { shareFile = new File([blob], "gadalka.png", { type: "image/png" }); } catch(e){ shareFile = blob; } } }, "image/png"); } catch(e){}
+    modal.classList.add("show");
+    modal.setAttribute("aria-hidden", "false");
+    haptic("select");
+  }
+  function closeShare(){
+    modal.classList.remove("show");
+    modal.setAttribute("aria-hidden", "true");
+  }
+  function shareText(){
+    if (!lastQA) return "Спроси у магического шара:";
+    return "Шар ответил: «" + lastQA.a + "» 🔮 Спроси его сам: t.me/Tarolog_valt_bot";
+  }
+  function doShare(){
+    haptic("light");
+    var txt = shareText();
+    if (shareFile){
+      try {
+        if (navigator.share && navigator.canShare && navigator.canShare({ files: [shareFile] })){
+          navigator.share({ files: [shareFile], text: txt }).catch(function(){});
+          return;
+        }
+      } catch(e){}
+    }
+    var link = "https://t.me/share/url?url=" + encodeURIComponent("https://t.me/Tarolog_valt_bot") + "&text=" + encodeURIComponent(txt);
+    try {
+      if (tg && tg.openTelegramLink){ tg.openTelegramLink(link); return; }
+    } catch(e){}
+    window.open(link, "_blank");
+  }
+  shareBtn.addEventListener("click", openShare);
+  shareGo.addEventListener("click", doShare);
+  modalX.addEventListener("click", closeShare);
+  modal.addEventListener("click", function(e){ if (e.target === modal) closeShare(); });
+  document.addEventListener("keydown", function(e){ if (e.key === "Escape" && modal.classList.contains("show")) closeShare(); });
 
   /* ---------- звёзды на фоне ---------- */
   var canvas = document.getElementById("stars");
@@ -606,7 +1043,7 @@
     document.body.appendChild(el);
     setTimeout(function(){ el.remove(); }, 9500);
   }
-  setInterval(spawnMote, 650);
+  setInterval(spawnMote, 800);
 
   /* ---------- глаза: моргание ---------- */
   var eyeEls = [document.getElementById("eyeL"), document.getElementById("eyeR")];
@@ -673,6 +1110,9 @@
 
   /* для отладки правил */
   window.gadalkaPick = pickAnswer;
+  window.gadalkaAsk = ask;
+  window.gadalkaShare = openShare;
+  window.gadalkaSetMode = setMode;
 })();
 </script>
 </body>
