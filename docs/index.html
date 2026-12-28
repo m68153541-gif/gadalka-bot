@@ -1,0 +1,530 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Гадалка — магический шар</title>
+<style>
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0;min-height:100dvh;overflow:hidden;
+    display:flex;flex-direction:column;align-items:center;justify-content:space-between;
+    padding:18px 16px calc(14px + env(safe-area-inset-bottom));
+    background:
+      radial-gradient(900px 600px at 50% 34%, rgba(44,22,120,.45) 0%, rgba(16,8,50,0) 70%),
+      radial-gradient(1200px 820px at 50% -12%, #1d124c 0%, #10083a 36%, #07031e 68%, #020109 100%);
+    color:#e8e6ff;
+    font-family:"Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+    -webkit-tap-highlight-color:transparent;
+    user-select:none;
+  }
+  body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:1;
+    background:radial-gradient(ellipse at 50% 42%, rgba(0,0,0,0) 46%, rgba(0,0,0,.62) 100%)}
+
+  #stars{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+
+  .glow{position:fixed;border-radius:50%;filter:blur(90px);pointer-events:none;z-index:0;opacity:.36}
+  .glow-a{width:54vmax;height:54vmax;left:-20vmax;top:-24vmax;background:#5a2cff;animation:floatA 20s ease-in-out infinite}
+  .glow-b{width:46vmax;height:46vmax;right:-18vmax;bottom:-20vmax;background:#00b8ff;opacity:.28;animation:floatB 24s ease-in-out infinite}
+  @keyframes floatA{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(6vmax,4vmax) scale(1.08)}}
+  @keyframes floatB{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-5vmax,-4vmax) scale(1.1)}}
+
+  .top{position:relative;z-index:2;text-align:center;padding-top:8px;animation:rise .9s ease both}
+  .top .star{font-size:18px;letter-spacing:.55em;color:#b9a6ff;text-shadow:0 0 18px #8d6bff;opacity:.9}
+  .top h1{
+    margin:4px 0 2px;font-family:Georgia,"Times New Roman",serif;font-weight:700;
+    font-size:clamp(28px,6.6vw,42px);letter-spacing:.16em;text-transform:uppercase;line-height:1;
+    background:linear-gradient(180deg,#ffffff 0%,#d6ccff 45%,#8e79ff 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 0 22px rgba(140,105,255,.6));
+  }
+  .top p{margin:8px 0 0;font-size:12.5px;letter-spacing:.05em;color:#a79fe0;opacity:.9}
+  @keyframes rise{from{opacity:0;transform:translateY(-12px)}to{opacity:1;transform:none}}
+
+  /* ===== сцена ===== */
+  .stage{position:relative;z-index:2;flex:1;display:flex;align-items:center;justify-content:center;width:100%;min-height:0}
+
+  .orb{position:relative;display:flex;align-items:center;justify-content:center;
+    padding-bottom:clamp(40px,9vw,64px);
+    animation:levit 6s ease-in-out infinite;will-change:transform}
+  @keyframes levit{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+
+  .aura{position:absolute;left:50%;top:42%;width:160%;aspect-ratio:1;transform:translate(-50%,-50%);
+    border-radius:50%;z-index:0;pointer-events:none;
+    background:radial-gradient(closest-side, rgba(140,105,255,.6) 0%, rgba(80,45,210,.28) 40%, rgba(30,15,90,0) 72%);
+    filter:blur(18px);opacity:.8;animation:auraPulse 4.6s ease-in-out infinite;transition:opacity .3s}
+  @keyframes auraPulse{0%,100%{opacity:.65;transform:translate(-50%,-50%) scale(1)}50%{opacity:.95;transform:translate(-50%,-50%) scale(1.06)}}
+  .orb.thinking .aura{animation:auraPulse 1s ease-in-out infinite;opacity:1}
+
+  .halo{position:absolute;left:50%;top:42%;width:138%;aspect-ratio:1;transform:translate(-50%,-50%);
+    border-radius:50%;z-index:1;pointer-events:none;opacity:.75;
+    background:conic-gradient(from 20deg, rgba(110,80,255,0) 0%, rgba(110,80,255,.5) 18%, rgba(0,200,255,.36) 38%, rgba(255,80,220,.38) 58%, rgba(110,80,255,.45) 78%, rgba(110,80,255,0) 100%);
+    filter:blur(30px);animation:haloSpin 16s linear infinite}
+  @keyframes haloSpin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+  .orb.thinking .halo{animation-duration:2.6s}
+
+  .ball{position:relative;width:min(74vw,352px);aspect-ratio:1;border-radius:50%;overflow:hidden;cursor:pointer;z-index:2;outline:none;
+    background:
+      radial-gradient(circle at 29% 19%, #ffffff 0%, #e6f6ff 2.6%, rgba(170,210,255,.65) 8%, rgba(72,52,185,0) 24%),
+      radial-gradient(ellipse at 52% 118%, rgba(150,245,255,.85) 0%, rgba(150,245,255,0) 50%),
+      radial-gradient(circle at 50% 46%, #6e4de8 0%, #3c24ad 34%, #1b0e61 64%, #06021c 100%);
+    box-shadow:
+      inset 0 0 0 2.5px rgba(242,236,255,.75),
+      inset 0 0 32px 4px rgba(210,195,255,.5),
+      inset -38px -50px 84px 6px rgba(0,0,0,.92),
+      inset 30px 34px 70px rgba(210,200,255,.28),
+      0 0 0 1px rgba(205,190,255,.35),
+      0 30px 54px rgba(0,0,0,.72),
+      0 0 46px rgba(210,180,255,.8),
+      0 0 120px rgba(125,85,255,.55),
+      0 0 240px rgba(85,55,225,.42);
+    transition:box-shadow .4s}
+  .ball:focus-visible{box-shadow:0 0 0 3px rgba(180,160,255,.85), 0 0 70px rgba(140,110,255,.65)}
+  .orb.thinking .ball{
+    box-shadow:
+      inset 0 0 0 1px rgba(235,225,255,.4),
+      inset 0 0 44px 6px rgba(170,150,255,.5),
+      inset -40px -52px 86px 6px rgba(0,0,0,.86),
+      inset 30px 34px 70px rgba(200,190,255,.3),
+      0 30px 54px rgba(0,0,0,.68),
+      0 0 70px rgba(180,150,255,.85),
+      0 0 180px rgba(120,90,255,.6),
+      0 0 300px rgba(90,60,230,.4)}
+
+  /* глаза над шаром */
+  .eyes{position:absolute;left:50%;top:calc(-1 * clamp(60px, 16vw, 86px));transform:translateX(-50%);z-index:6;
+    width:min(82vw,336px);height:auto;overflow:visible;pointer-events:none;
+    filter:drop-shadow(0 0 10px rgba(170,200,255,.55)) drop-shadow(0 0 26px rgba(130,100,255,.35))}
+  .eye{transform-box:fill-box;transform-origin:50% 58%;transition:transform .07s ease-in;will-change:transform}
+  .eye.blink{transform:scaleY(.06)}
+  .eye.glance{transform:translate(3px,1.5px)}
+  .eyes.look .eye{transform:translate(0,1.5px)}
+
+  /* космос внутри шара */
+  .swirl{position:absolute;inset:-12%;z-index:0;animation:swirlRot 28s linear infinite;will-change:transform}
+  @keyframes swirlRot{to{transform:rotate(360deg)}}
+  .orb.thinking .swirl{animation-duration:3.2s}
+  .neb{position:absolute;border-radius:50%;filter:blur(17px);mix-blend-mode:screen;opacity:.95}
+  .n1{width:66%;height:66%;left:-3%;top:1%;background:radial-gradient(closest-side, rgba(0,230,255,.9), rgba(0,230,255,0) 72%)}
+  .n2{width:60%;height:60%;right:-2%;top:20%;background:radial-gradient(closest-side, rgba(255,70,205,.85), rgba(255,70,205,0) 72%)}
+  .n3{width:66%;height:66%;left:16%;bottom:-6%;background:radial-gradient(closest-side, rgba(125,85,255,.95), rgba(125,85,255,0) 72%)}
+  .dust{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+
+  .rim{position:absolute;inset:0;border-radius:50%;z-index:2;pointer-events:none;
+    box-shadow:
+      inset 0 0 0 1.5px rgba(195,175,255,.4),
+      inset 0 0 32px 6px rgba(140,110,255,.4),
+      inset 0 0 90px rgba(40,20,140,.55)}
+  .gloss{position:absolute;border-radius:50%;z-index:3;pointer-events:none}
+  .g1{left:6%;top:2.5%;width:60%;height:42%;transform:rotate(-22deg);filter:blur(6px);opacity:.9;
+    background:radial-gradient(closest-side, rgba(255,255,255,.92), rgba(255,255,255,0) 72%)}
+  .g2{left:20.5%;top:10.5%;width:8%;height:8%;transform:rotate(-18deg);filter:blur(1px);opacity:.96;
+    background:radial-gradient(closest-side, #fff, rgba(255,255,255,0) 70%);box-shadow:0 0 16px #fff}
+  .g3{right:8%;bottom:6%;width:38%;height:24%;transform:rotate(14deg);filter:blur(7px);
+    background:radial-gradient(closest-side, rgba(135,230,255,.62), rgba(135,230,255,0) 74%)}
+  .g4{left:12%;top:7.5%;width:42%;height:17%;border-top:2px solid rgba(255,255,255,.55);border-radius:50%;
+    transform:rotate(-26deg);filter:blur(1.5px);opacity:.7}
+  .core{position:absolute;left:50%;top:52%;width:48%;height:48%;transform:translate(-50%,-50%);border-radius:50%;z-index:1;
+    background:radial-gradient(closest-side, rgba(225,210,255,.55), rgba(160,120,255,.25) 46%, rgba(120,80,255,0) 70%);
+    filter:blur(14px);mix-blend-mode:screen;pointer-events:none;animation:corePulse 4.2s ease-in-out infinite}
+  @keyframes corePulse{0%,100%{opacity:.5;transform:translate(-50%,-50%) scale(.9)}50%{opacity:.95;transform:translate(-50%,-50%) scale(1.1)}}
+  .orb.thinking .core{animation-duration:.9s}
+  .edge-arc{position:absolute;inset:0;border-radius:50%;z-index:3;pointer-events:none;
+    box-shadow:inset -7px -12px 24px -8px rgba(130,215,255,.8), inset 3px 4px 10px rgba(255,255,255,.4)}
+  .mote{position:absolute;border-radius:50%;pointer-events:none;z-index:2;opacity:0;
+    background:radial-gradient(closest-side, #fff, rgba(180,150,255,0) 70%);
+    animation:moteUp linear forwards}
+  @keyframes moteUp{0%{opacity:0;transform:translate(0,0) scale(.6)}12%{opacity:.9}
+    100%{opacity:0;transform:translate(var(--mx), calc(-1 * var(--my))) scale(1.15)}}
+
+  .ball-text{position:absolute;inset:0;z-index:4;display:flex;align-items:center;justify-content:center;text-align:center;
+    padding:0 12%;pointer-events:none;
+    font-family:Georgia,"Times New Roman",serif;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+    font-size:clamp(22px,5.4vw,34px);line-height:1.12;color:#fff;
+    text-shadow:0 0 16px rgba(205,190,255,.95), 0 0 46px rgba(140,110,255,.8)}
+  .ball-text.long{font-size:clamp(15px,3.9vw,23px);letter-spacing:.05em}
+  .ball-text.ans{animation:ansPop .6s cubic-bezier(.2,1.35,.4,1) both}
+  .ball-text.ans.pos{color:#e3fff5;text-shadow:0 0 18px rgba(105,255,205,.95), 0 0 52px rgba(70,220,165,.7)}
+  .ball-text.ans.neg{color:#ffe1f3;text-shadow:0 0 18px rgba(255,120,205,.95), 0 0 52px rgba(225,85,165,.7)}
+  @keyframes ansPop{0%{transform:scale(.8);opacity:0;filter:blur(8px)}60%{transform:scale(1.07);opacity:1;filter:blur(0)}100%{transform:scale(1)}}
+  .orb.thinking .ball-text{opacity:.75;animation:blink 1s ease-in-out infinite}
+  @keyframes blink{0%,100%{opacity:.35}50%{opacity:.95}}
+
+  .ball.shaking{animation:ballShake .46s ease-in-out infinite}
+  @keyframes ballShake{
+    0%,100%{transform:translate(0,0) rotate(0)}
+    20%{transform:translate(-7px,3px) rotate(-4deg)}
+    40%{transform:translate(7px,-4px) rotate(4deg)}
+    60%{transform:translate(-5px,-2px) rotate(-2.5deg)}
+    80%{transform:translate(5px,2px) rotate(2.5deg)}}
+
+  .ring-wave{position:absolute;left:50%;top:42%;width:100%;aspect-ratio:1;border-radius:50%;z-index:5;pointer-events:none;opacity:0;
+    border:2px solid rgba(185,155,255,.85);box-shadow:0 0 26px rgba(150,120,255,.6);transform:translate(-50%,-50%) scale(.4)}
+  .ring-wave.go{animation:ringGo .9s ease-out both}
+  @keyframes ringGo{0%{transform:translate(-50%,-50%) scale(.45);opacity:.9}100%{transform:translate(-50%,-50%) scale(1.6);opacity:0}}
+
+  /* подставка */
+  .cradle{position:absolute;left:50%;bottom:0;width:min(64vw,322px);height:auto;z-index:3;pointer-events:none;
+    transform:translateX(-50%);
+    filter:drop-shadow(0 14px 20px rgba(0,0,0,.55)) drop-shadow(0 0 16px rgba(200,150,70,.4))}
+
+  /* поле вопроса */
+  .ask{width:min(100%,470px);position:relative;z-index:6;animation:rise .9s .15s ease both}
+  .ask form{display:flex;gap:10px}
+  .ask input{flex:1;min-width:0;padding:15px 18px;border-radius:16px;font-size:16px;color:#eae6ff;outline:none;
+    border:1px solid rgba(160,140,255,.45);
+    background:rgba(22,12,56,.62);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+    box-shadow:inset 0 0 22px rgba(100,70,220,.25)}
+  .ask input::placeholder{color:#8f87c8}
+  .ask input:focus{border-color:#b3a0ff;box-shadow:0 0 0 3px rgba(150,120,255,.22), inset 0 0 22px rgba(100,70,220,.3)}
+  .ask button{padding:0 22px;border:0;border-radius:16px;font-size:15px;font-weight:800;letter-spacing:.02em;cursor:pointer;color:#1a0c3d;
+    background:linear-gradient(135deg,#c3b3ff 0%,#7ee8ff 100%);
+    box-shadow:0 8px 28px rgba(120,100,255,.5);transition:transform .15s, filter .15s}
+  .ask button:hover{filter:brightness(1.08)}
+  .ask button:active{transform:scale(.96)}
+  .ask button:disabled{opacity:.55;cursor:default}
+  .hint{margin:10px 0 0;text-align:center;font-size:12.5px;color:#8f88b8}
+
+  .spark{position:fixed;z-index:7;pointer-events:none;font-size:14px;color:#e2d6ff;
+    text-shadow:0 0 12px #b39bff;animation:sparkFly .9s ease-out forwards}
+  @keyframes sparkFly{from{transform:translate(-50%,-50%) scale(1);opacity:1}
+    to{transform:translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(.2);opacity:0}}
+
+  @media (max-height:660px){
+    .top h1{font-size:26px}
+    .top p{display:none}
+    .ball{width:min(54vw,250px)}
+    .cradle{width:min(50vw,240px)}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .orb,.glow-a,.glow-b,.swirl,.aura,.halo{animation:none!important}
+  }
+</style>
+</head>
+<body>
+<canvas id="stars"></canvas>
+<div class="glow glow-a"></div>
+<div class="glow glow-b"></div>
+
+<header class="top">
+  <div class="star">✦ ✦ ✦</div>
+  <h1>Гадалка</h1>
+  <p>Магический шар ответит на твой вопрос</p>
+</header>
+
+<main class="stage">
+  <div class="orb" id="orb">
+    <div class="aura"></div>
+    <div class="halo"></div>
+
+    <svg class="eyes" id="eyes" viewBox="0 0 328 78" aria-hidden="true">
+      <g class="eye" id="eyeL">
+        <path d="M4 38 C24 18 46 10 68 10 C90 10 112 18 132 38 C112 58 90 66 68 66 C46 66 24 58 4 38 Z"
+              fill="none" stroke="#e8dcff" stroke-width="3.2" stroke-linejoin="round"/>
+        <circle cx="68" cy="38" r="19" fill="none" stroke="#8fe8ff" stroke-width="2.4"/>
+        <circle cx="68" cy="38" r="7" fill="none" stroke="#e8dcff" stroke-width="2.4"/>
+        <circle cx="60" cy="30" r="2.6" fill="#ffffff"/>
+        <path d="M12 28 L3 20 M20 18 L12 8 M34 11 L30 1"
+              fill="none" stroke="#e8dcff" stroke-width="2.8" stroke-linecap="round"/>
+      </g>
+
+      <g transform="translate(192 0)">
+        <g class="eye" id="eyeR">
+          <path d="M4 38 C24 18 46 10 68 10 C90 10 112 18 132 38 C112 58 90 66 68 66 C46 66 24 58 4 38 Z"
+                fill="none" stroke="#e8dcff" stroke-width="3.2" stroke-linejoin="round"/>
+          <circle cx="68" cy="38" r="19" fill="none" stroke="#8fe8ff" stroke-width="2.4"/>
+          <circle cx="68" cy="38" r="7" fill="none" stroke="#e8dcff" stroke-width="2.4"/>
+          <circle cx="76" cy="30" r="2.6" fill="#ffffff"/>
+          <path d="M124 28 L133 20 M116 18 L124 8 M102 11 L106 1"
+                fill="none" stroke="#e8dcff" stroke-width="2.8" stroke-linecap="round"/>
+        </g>
+      </g>
+    </svg>
+
+    <div class="ball" id="ball" role="button" tabindex="0" aria-label="Гадай">
+      <div class="swirl">
+        <i class="neb n1"></i><i class="neb n2"></i><i class="neb n3"></i>
+      </div>
+      <canvas class="dust" id="dust"></canvas>
+      <div class="core"></div>
+      <div class="rim"></div>
+      <div class="edge-arc"></div>
+      <div class="gloss g1"></div>
+      <div class="gloss g2"></div>
+      <div class="gloss g3"></div>
+      <div class="gloss g4"></div>
+      <div class="ball-text" id="ballText">Гадай</div>
+    </div>
+
+    <div class="ring-wave" id="wave"></div>
+
+    <svg class="cradle" viewBox="0 0 320 130" aria-hidden="true">
+      <defs>
+        <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#ffe7ae"/>
+          <stop offset=".32" stop-color="#d99a45"/>
+          <stop offset=".66" stop-color="#7a4a1c"/>
+          <stop offset="1" stop-color="#2a160a"/>
+        </linearGradient>
+        <linearGradient id="rimG" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#8a5a24"/>
+          <stop offset=".5" stop-color="#ffe7ae"/>
+          <stop offset="1" stop-color="#8a5a24"/>
+        </linearGradient>
+        <radialGradient id="baseG" cx=".5" cy=".4" r=".7">
+          <stop offset="0" stop-color="#d99a45"/>
+          <stop offset=".6" stop-color="#5b3716"/>
+          <stop offset="1" stop-color="#1d0f06"/>
+        </radialGradient>
+      </defs>
+      <!-- чаша-полумесяц -->
+      <path d="M8 6 C28 72 96 104 160 104 C224 104 292 72 312 6 C288 58 228 80 160 80 C92 80 32 58 8 6 Z" fill="url(#gold)"/>
+      <path d="M8 6 C28 72 96 104 160 104 C224 104 292 72 312 6" fill="none" stroke="url(#rimG)" stroke-width="2.2" opacity=".85"/>
+      <!-- ножка -->
+      <path d="M143 100 L177 100 L184 108 C196 110 202 114 202 120 L118 120 C118 114 124 110 136 108 Z" fill="url(#gold)"/>
+      <!-- основание -->
+      <ellipse cx="160" cy="121" rx="72" ry="7.5" fill="url(#baseG)"/>
+      <ellipse cx="160" cy="119" rx="40" ry="3.4" fill="#ffe7ae" opacity=".45"/>
+      <!-- украшение -->
+      <circle cx="160" cy="93" r="6" fill="#ffe7ae" opacity=".95"/>
+      <circle cx="160" cy="93" r="10" fill="none" stroke="#ffe7ae" stroke-width="1.4" opacity=".45"/>
+    </svg>
+  </div>
+</main>
+
+<footer class="ask">
+  <form id="form" autocomplete="off">
+    <input id="q" type="text" placeholder="Задай свой вопрос…" maxlength="200" enterkeyhint="send">
+    <button type="submit" id="send">Спросить</button>
+  </form>
+  <p class="hint">Напиши вопрос и нажми на шар или «Спросить»</p>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- ответы шара ---------- */
+  var ANSWERS  = ["Да","Абсолютно да","Точно нет","Нет","Наверно","Возможно","Не точно","Может быть","Скорее нет"];
+  var POSITIVE = ["Да","Абсолютно да"];
+  var NEGATIVE = ["Скорее нет","Не точно"];
+
+  function norm(s){ return (s || "").toLowerCase().replace(/ё/g, "е").replace(/\s+/g, " ").trim(); }
+  function rnd(arr){ return arr[Math.floor(Math.random() * arr.length)]; }
+  function hasFirstPerson(s){
+    return /(^|[^а-яa-z])(я|мы|меня|мной|мне|нас|нам|нами|мой|моя|моей|люблю|полюблю|любим|хочу|буду|встречаюсь)($|[^а-яa-z])/.test(s);
+  }
+
+  /* Тайное правило:
+     - Матвей + Лера            -> «Скорее нет» / «Не точно»
+     - Матвей + Диана или «я»   -> «Да» / «Абсолютно да»
+     - всё остальное            -> наугад из всех ответов */
+  function pickAnswer(question){
+    var s = norm(question);
+    var aboutMatvey = /матве/.test(s);
+    if (aboutMatvey && /лер/.test(s)) return rnd(NEGATIVE);
+    if (aboutMatvey && (/диан/.test(s) || hasFirstPerson(s))) return rnd(POSITIVE);
+    return rnd(ANSWERS);
+  }
+
+  var orb      = document.getElementById("orb");
+  var ball     = document.getElementById("ball");
+  var ballText = document.getElementById("ballText");
+  var wave     = document.getElementById("wave");
+  var input    = document.getElementById("q");
+  var sendBtn  = document.getElementById("send");
+  var form     = document.getElementById("form");
+  var busy     = false;
+
+  function burst(){
+    var r = ball.getBoundingClientRect();
+    var cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+    for (var i = 0; i < 18; i++){
+      var sp = document.createElement("span");
+      sp.className = "spark";
+      sp.textContent = i % 2 ? "✦" : "✧";
+      var a = Math.random() * Math.PI * 2;
+      var d = r.width * 0.42 + Math.random() * r.width * 0.5;
+      sp.style.left = cx + "px";
+      sp.style.top  = cy + "px";
+      sp.style.setProperty("--dx", (Math.cos(a) * d).toFixed(1) + "px");
+      sp.style.setProperty("--dy", (Math.sin(a) * d).toFixed(1) + "px");
+      document.body.appendChild(sp);
+      (function(el){ setTimeout(function(){ el.remove(); }, 950); })(sp);
+    }
+  }
+
+  function showAnswer(text){
+    ballText.className = "ball-text";
+    ballText.textContent = text;
+    if (text.length > 9) ballText.classList.add("long");
+    if (POSITIVE.indexOf(text) !== -1) ballText.classList.add("pos");
+    if (NEGATIVE.indexOf(text) !== -1) ballText.classList.add("neg");
+    void ballText.offsetWidth;            /* перезапуск анимации */
+    ballText.classList.add("ans");
+
+    wave.classList.remove("go");
+    void wave.offsetWidth;
+    wave.classList.add("go");
+
+    burst();
+    if (navigator.vibrate) { try { navigator.vibrate(25); } catch(e){} }
+  }
+
+  function ask(text){
+    if (busy) return;
+    var q = (text || "").trim();
+    if (!q){
+      input.focus();
+      input.style.borderColor = "#ff8fb8";
+      setTimeout(function(){ input.style.borderColor = ""; }, 600);
+      return;
+    }
+    busy = true;
+    sendBtn.disabled = true;
+    ballText.className = "ball-text";
+    ballText.textContent = "…";
+    orb.classList.add("thinking");
+    ball.classList.add("shaking");
+
+    var delay = 1700 + Math.random() * 900;
+    setTimeout(function(){
+      ball.classList.remove("shaking");
+      orb.classList.remove("thinking");
+      showAnswer(pickAnswer(q));
+      busy = false;
+      sendBtn.disabled = false;
+    }, delay);
+  }
+
+  form.addEventListener("submit", function(e){ e.preventDefault(); ask(input.value); });
+  ball.addEventListener("click", function(){ ask(input.value); });
+  ball.addEventListener("keydown", function(e){
+    if (e.key === "Enter" || e.key === " "){ e.preventDefault(); ask(input.value); }
+  });
+
+  /* ---------- звёзды на фоне ---------- */
+  var canvas = document.getElementById("stars");
+  var ctx = canvas.getContext("2d");
+  var W = 0, H = 0, DPR = 1, stars = [];
+
+  function resize(){
+    DPR = Math.min(window.devicePixelRatio || 1, 2);
+    W = window.innerWidth; H = window.innerHeight;
+    canvas.width = Math.floor(W * DPR);
+    canvas.height = Math.floor(H * DPR);
+    canvas.style.width = W + "px";
+    canvas.style.height = H + "px";
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    stars = [];
+    var n = Math.min(190, Math.round(W * H / 9000));
+    for (var i = 0; i < n; i++){
+      stars.push({x: Math.random() * W, y: Math.random() * H, r: 0.4 + Math.random() * 1.5,
+        p: Math.random() * Math.PI * 2, sp: 0.4 + Math.random() * 1.6, vy: 0.02 + Math.random() * 0.08,
+        hue: Math.random() < 0.25 ? "190,220,255" : "215,200,255"});
+    }
+  }
+  window.addEventListener("resize", resize);
+  resize();
+
+  var t0 = 0;
+  function frame(ts){
+    if (!t0) t0 = ts;
+    var t = (ts - t0) / 1000;
+    ctx.clearRect(0, 0, W, H);
+    for (var i = 0; i < stars.length; i++){
+      var s = stars[i];
+      s.y += s.vy;
+      if (s.y > H + 2) { s.y = -2; s.x = Math.random() * W; }
+      var a = 0.35 + 0.65 * Math.abs(Math.sin(s.p + t * s.sp));
+      ctx.beginPath();
+      ctx.fillStyle = "rgba(" + s.hue + "," + a.toFixed(3) + ")";
+      ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+
+  /* ---------- звёздная пыль внутри шара ---------- */
+  var dust = document.getElementById("dust");
+  var dctx = dust.getContext("2d");
+  var dStars = [], dSize = 0, dDPR = 1;
+
+  function resizeDust(){
+    var r = ball.getBoundingClientRect();
+    dSize = Math.max(1, Math.round(r.width));
+    dDPR = Math.min(window.devicePixelRatio || 1, 2);
+    dust.width = Math.floor(dSize * dDPR);
+    dust.height = Math.floor(dSize * dDPR);
+    dctx.setTransform(dDPR, 0, 0, dDPR, 0, 0);
+    dStars = [];
+    for (var i = 0; i < 70; i++){
+      var ang = Math.random() * Math.PI * 2;
+      var rad = Math.sqrt(Math.random()) * dSize * 0.44;
+      dStars.push({x: dSize / 2 + Math.cos(ang) * rad, y: dSize / 2 + Math.sin(ang) * rad,
+        r: 0.5 + Math.random() * 1.3, p: Math.random() * Math.PI * 2,
+        sp: 0.6 + Math.random() * 2.2, hue: Math.random() < 0.3 ? "150,235,255" : "235,225,255"});
+    }
+  }
+  window.addEventListener("resize", function(){ setTimeout(resizeDust, 60); });
+  setTimeout(resizeDust, 200);
+
+  function dustFrame(ts){
+    var t = ts / 1000;
+    if (dSize){ dctx.clearRect(0, 0, dSize, dSize); }
+    for (var i = 0; i < dStars.length; i++){
+      var s = dStars[i];
+      var a = 0.25 + 0.75 * Math.abs(Math.sin(s.p + t * s.sp));
+      dctx.beginPath();
+      dctx.fillStyle = "rgba(" + s.hue + "," + a.toFixed(3) + ")";
+      dctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+      dctx.fill();
+    }
+    requestAnimationFrame(dustFrame);
+  }
+  requestAnimationFrame(dustFrame);
+
+  /* ---------- летающие пылинки вокруг шара ---------- */
+  function spawnMote(){
+    if (document.hidden) return;
+    var r = ball.getBoundingClientRect();
+    var el = document.createElement("span");
+    el.className = "mote";
+    var sz = 2 + Math.random() * 4;
+    el.style.width = sz + "px";
+    el.style.height = sz + "px";
+    el.style.left = (r.left + Math.random() * r.width) + "px";
+    el.style.top = (r.top + r.height * 0.55 + Math.random() * r.height * 0.35) + "px";
+    el.style.setProperty("--mx", ((Math.random() - 0.5) * 70).toFixed(0) + "px");
+    el.style.setProperty("--my", (90 + Math.random() * 120).toFixed(0) + "px");
+    el.style.animationDuration = (5 + Math.random() * 4).toFixed(1) + "s";
+    document.body.appendChild(el);
+    setTimeout(function(){ el.remove(); }, 9500);
+  }
+  setInterval(spawnMote, 650);
+
+  /* ---------- глаза: моргание ---------- */
+  var eyeEls = [document.getElementById("eyeL"), document.getElementById("eyeR")];
+
+  function blinkOnce(){
+    eyeEls.forEach(function(e){ if (e) e.classList.add("blink"); });
+    setTimeout(function(){ eyeEls.forEach(function(e){ if (e) e.classList.remove("blink"); }); }, 150);
+  }
+  function scheduleBlink(){
+    var t = 2600 + Math.random() * 3400;           /* раз в 2.6–6 с, не быстро */
+    setTimeout(function(){
+      if (!document.hidden) blinkOnce();
+      if (Math.random() < 0.22) setTimeout(blinkOnce, 330);  /* иногда двойное */
+      scheduleBlink();
+    }, t);
+  }
+  scheduleBlink();
+
+  /* для отладки правил */
+  window.gadalkaPick = pickAnswer;
+})();
+</script>
+</body>
+</html>
