@@ -31,5 +31,5 @@ jobs:
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          MINIAPP_URL: https://m68153541-gif.github.io/gadalka-bot/?v=4
+          MINIAPP_URL: https://m68153541-gif.github.io/gadalka-bot/?v=5
         run: timeout 20400 python -u bot.py || true
